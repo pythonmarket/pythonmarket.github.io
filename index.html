@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Python Market</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 15px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #222;
+    }
+    input, button {
+      padding: 8px;
+      margin: 6px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      cursor: pointer;
+    }
+    .item {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 4px;
+    }
+    hr {
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Python Market</h1>
+
+<p>
+  <strong>Cos'è:</strong> Python Market è una piattaforma sperimentale dove gli sviluppatori
+  possono mostrare e condividere creazioni Python.
+</p>
+
+<p>
+  <em>Nota:</em> il sito è in fase di sviluppo e <strong>non gestisce pagamenti reali</strong>.
+</p>
+
+<h2>Chi siamo</h2>
+<p>
+  Python Market è un progetto indipendente nato per imparare e sperimentare
+  la creazione di marketplace online.
+</p>
+
+<h2>Contatti</h2>
+<p>
+  Email: <a href="mailto:pythonmarket.contact@gmail.com">
+  pythonmarket.contact@gmail.com</a>
+</p>
+
+<hr>
+
+<h2>Pubblica una creazione</h2>
+
+<input id="title" placeholder="Titolo della creazione">
+<input id="price" type="number" placeholder="Prezzo (€)">
+<input id="contact" placeholder="Contatto del venditore">
+<button onclick="addItem()">Pubblica</button>
+
+<h2>Creazioni disponibili</h2>
+<div id="list"></div>
+
+<script>
+const COMMISSION = 0.10;
+
+function addItem() {
+  const title = document.getElementById('title').value;
+  const price = parseFloat(document.getElementById('price').value);
+  const contact = document.getElementById('contact').value;
+
+  if (!title || !price || !contact) {
+    alert("Compila tutti i campi");
+    return;
+  }
+
+  const commission = (price * COMMISSION).toFixed(2);
+
+  const div = document.createElement('div');
+  div.className = 'item';
+  div.innerHTML = `
+    <strong>${title}</strong><br>
+    Prezzo: ${price} €<br>
+    Venditore: ${contact}<br>
+    Commissione piattaforma: ${commission} €
+  `;
+
+  document.getElementById('list').appendChild(div);
+
+  document.getElementById('title').value = "";
+  document.getElementById('price').value = "";
+  document.getElementById('contact').value = "";
+}
+</script>
+
+</body>
+</html>
